@@ -1,0 +1,1248 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- ═══ SEO META ═══ -->
+  <title><b:if cond='data:blog.pageType == &quot;index&quot;'><data:blog.title/> | Artist &amp; Developer<b:else/><data:blog.pageName/> — <data:blog.title/></b:if></title>
+  <meta expr:content='data:blog.metaDescription' name='description'/>
+  <meta content='Ravish Chaurasia, artist, developer, author, Bihar, Begusarai, music, hip-hop, rap, web developer, independent artist, India, blog' name='keywords'/>
+  <meta content='Ravish Chaurasia' name='author'/>
+  <meta content='index, follow' name='robots'/>
+  <link expr:href='data:blog.canonicalUrl' rel='canonical'/>
+
+  <!-- Open Graph -->
+  <meta content='website' property='og:type'/>
+  <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+  <meta expr:content='data:blog.pageTitle' property='og:title'/>
+  <meta expr:content='data:blog.metaDescription' property='og:description'/>
+  <meta content='https://ravishchaurasia.in/preview.png' property='og:image'/>
+  <meta content='en_IN' property='og:locale'/>
+  <meta content='Ravish Chaurasia' property='og:site_name'/>
+
+  <!-- Twitter Card -->
+  <meta content='summary_large_image' name='twitter:card'/>
+  <meta expr:content='data:blog.pageTitle' name='twitter:title'/>
+  <meta expr:content='data:blog.metaDescription' name='twitter:description'/>
+  <meta content='https://ravishchaurasia.in/preview.png' name='twitter:image'/>
+
+  <!-- Schema.org JSON-LD -->
+  <script type='application/ld+json'>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://ravishchaurasia.in/#person",
+        "name": "Ravish Chaurasia",
+        "alternateName": ["Ravish Kumar"],
+        "description": "Independent Artist, Developer and Author from Sonma, Begusarai, Bihar, India.",
+        "url": "https://ravishchaurasia.in",
+        "email": "ravishxff@gmail.com",
+        "birthPlace": {"@type": "Place", "name": "Sonma, Begusarai, Bihar, India"},
+        "nationality": {"@type": "Country", "name": "India"},
+        "jobTitle": ["Artist", "Developer", "Author"],
+        "knowsAbout": ["Music Production", "Web Development", "Hip-Hop", "Rap", "AI Tools", "Cybersecurity", "Bansuri"],
+        "sameAs": [
+          "https://ravishchaurasia.in",
+          "https://github.com/ravishchaurasia"
+        ],
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://ravishchaurasia.in/preview.png",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://ravishchaurasia.in/#blog",
+        "name": "Ravish Chaurasia",
+        "description": "Official blog of Ravish Chaurasia – Artist, Developer & Author from Bihar, India.",
+        "url": "https://ravishchaurasia.in",
+        "author": {"@id": "https://ravishchaurasia.in/#person"},
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&amp;family=Mona+Sans:wght@300;400;600;700&amp;display=swap' rel='stylesheet'/>
+
+  <style>
+  /* ═══════════════════════════════════════
+     RAVISH CHAURASIA — BLOGGER THEME
+     GitHub-inspired Dark UI
+  ═══════════════════════════════════════ */
+  :root {
+    --bg:        #0d1117;
+    --bg2:       #161b22;
+    --bg3:       #21262d;
+    --border:    #30363d;
+    --border2:   #21262d;
+    --text:      #e6edf3;
+    --muted:     #7d8590;
+    --link:      #58a6ff;
+    --green:     #3fb950;
+    --red:       #f85149;
+    --orange:    #d29922;
+    --purple:    #bc8cff;
+    --accent:    #238636;
+    --accent-h:  #2ea043;
+    --btn-bg:    #21262d;
+    --btn-h:     #30363d;
+    --header-h:  56px;
+    --mono:      'JetBrains Mono', monospace;
+    --sans:      'Mona Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: .9375rem;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; display: block; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+  /* ═══ HEADER / NAV ═══ */
+  #gh-header {
+    position: sticky; top: 0; z-index: 100;
+    height: var(--header-h);
+    background: rgba(13,17,23,.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center;
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+  .gh-logo {
+    display: flex; align-items: center; gap: .5rem;
+    font-family: var(--mono); font-size: .85rem; font-weight: 600;
+    color: var(--text); white-space: nowrap;
+  }
+  .gh-logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #238636, #1a7f37);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700; color: #fff;
+    letter-spacing: .05em; flex-shrink: 0;
+  }
+  .gh-slash { color: var(--border); margin: 0 .1rem; }
+  .gh-repo-name { color: var(--link); }
+
+  .gh-nav {
+    display: flex; align-items: center; gap: .25rem;
+    margin-left: auto; list-style: none;
+  }
+  .gh-nav a {
+    display: flex; align-items: center; gap: .35rem;
+    padding: .35rem .75rem; border-radius: 6px;
+    font-size: .8125rem; color: var(--text);
+    transition: background .15s; white-space: nowrap;
+  }
+  .gh-nav a:hover { background: var(--bg3); text-decoration: none; }
+  .gh-nav .active { background: var(--bg3); font-weight: 600; }
+
+  .gh-badge {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 20px; padding: 0 .45rem;
+    font-size: .7rem; font-family: var(--mono);
+    color: var(--muted); line-height: 1.6;
+  }
+
+  .gh-search {
+    flex: 1; max-width: 280px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: .3rem .75rem;
+    color: var(--muted); font-size: .8125rem; font-family: var(--sans);
+    display: flex; align-items: center; gap: .5rem; cursor: text;
+  }
+  .gh-search span { flex: 1; }
+  .gh-search kbd {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0 .35rem;
+    font-size: .65rem; color: var(--muted); font-family: var(--mono);
+  }
+
+  .gh-mobile-toggle {
+    display: none; background: none; border: none;
+    color: var(--text); cursor: pointer; padding: .35rem;
+    border-radius: 6px;
+  }
+  .gh-mobile-toggle:hover { background: var(--bg3); }
+
+  /* ═══ PROFILE BANNER ═══ */
+  #profile-banner {
+    background: linear-gradient(180deg, #0d1117 0%, #161b22 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 1rem 2rem;
+  }
+  .profile-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem;
+    align-items: start;
+  }
+  .profile-avatar {
+    width: 100px; height: 100px; border-radius: 50%;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, #1c2128 0%, #238636 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 1.8rem; font-weight: 700;
+    color: #fff; flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--border);
+  }
+  .profile-name {
+    font-size: 1.4rem; font-weight: 700; color: var(--text);
+    margin-bottom: .15rem; display: flex; align-items: center; gap: .75rem;
+  }
+  .profile-username {
+    font-size: 1rem; color: var(--muted); font-weight: 400;
+    font-family: var(--mono);
+  }
+  .profile-bio {
+    margin: .75rem 0; color: var(--text); font-size: .9375rem;
+    max-width: 540px; line-height: 1.6;
+  }
+  .profile-meta {
+    display: flex; flex-wrap: wrap; gap: .75rem 1.5rem;
+    font-size: .8125rem; color: var(--muted); margin-top: .75rem;
+  }
+  .profile-meta-item { display: flex; align-items: center; gap: .4rem; }
+  .profile-meta-item a { color: var(--link); }
+  .profile-meta-item a:hover { text-decoration: underline; }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); display: inline-block;
+    box-shadow: 0 0 6px var(--green);
+  }
+  .profile-btns {
+    display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap;
+  }
+  .gh-btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .35rem .9rem; border-radius: 6px;
+    font-size: .8125rem; font-weight: 500; cursor: pointer;
+    border: 1px solid var(--border); background: var(--btn-bg);
+    color: var(--text); text-decoration: none;
+    transition: background .15s, border-color .15s;
+    font-family: var(--sans);
+  }
+  .gh-btn:hover { background: var(--btn-h); text-decoration: none; border-color: var(--muted); }
+  .gh-btn-green {
+    background: var(--accent); border-color: rgba(240,246,252,.1); color: #fff;
+  }
+  .gh-btn-green:hover { background: var(--accent-h); }
+
+  /* ═══ LAYOUT ═══ */
+  #main-layout {
+    max-width: 1200px; margin: 0 auto;
+    padding: 1.5rem 1rem;
+    display: grid;
+    grid-template-columns: 1fr 296px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* ═══ REPO TAB BAR ═══ */
+  .repo-tabs {
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 0; overflow-x: auto;
+    margin-bottom: 1.5rem;
+    scrollbar-width: none;
+  }
+  .repo-tabs::-webkit-scrollbar { display: none; }
+  .repo-tab {
+    display: flex; align-items: center; gap: .4rem;
+    padding: .6rem 1rem; font-size: .875rem; color: var(--muted);
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    cursor: pointer; transition: color .15s; text-decoration: none;
+    margin-bottom: -1px;
+  }
+  .repo-tab:hover { color: var(--text); text-decoration: none; }
+  .repo-tab.active { color: var(--text); border-bottom-color: #f78166; font-weight: 600; }
+  .repo-tab svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* ═══ POST CARD (README-style) ═══ */
+  .readme-header {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; margin-bottom: 1rem;
+  }
+  .readme-titlebar {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .5rem .75rem; background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    font-size: .8125rem; color: var(--muted);
+  }
+  .readme-titlebar svg { width: 14px; height: 14px; fill: currentColor; }
+  .readme-body { padding: 1.5rem 2rem; }
+
+  /* Post list */
+  .post-list { display: flex; flex-direction: column; gap: .5rem; }
+
+  .post-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden;
+    transition: border-color .15s;
+  }
+  .post-item:hover { border-color: var(--muted); }
+
+  .post-item-header {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .6rem .75rem;
+    background: var(--bg2); border-bottom: 1px solid var(--border2);
+    font-size: .8125rem; color: var(--muted);
+  }
+  .post-item-header svg { width: 14px; height: 14px; fill: currentColor; }
+  .post-commit-msg {
+    font-weight: 600; color: var(--text); font-size: .875rem;
+    flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .post-commit-msg a { color: var(--text); }
+  .post-commit-msg a:hover { color: var(--link); text-decoration: none; }
+  .post-sha {
+    font-family: var(--mono); font-size: .75rem; color: var(--link);
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 6px; padding: .1rem .45rem;
+  }
+  .post-time { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+
+  .post-item-body { padding: 1rem 1.25rem 1.25rem; }
+  .post-labels { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+  .post-label {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .15rem .6rem; border-radius: 20px;
+    font-size: .72rem; font-weight: 600; letter-spacing: .02em;
+    border: 1px solid transparent;
+  }
+  .label-music    { background: rgba(188,140,255,.15); border-color: rgba(188,140,255,.4); color: var(--purple); }
+  .label-dev      { background: rgba(88,166,255,.15);  border-color: rgba(88,166,255,.4);  color: var(--link); }
+  .label-life     { background: rgba(63,185,80,.15);   border-color: rgba(63,185,80,.4);   color: var(--green); }
+  .label-tech     { background: rgba(210,153,34,.15);  border-color: rgba(210,153,34,.4);  color: var(--orange); }
+
+  .post-title { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+  .post-title a { color: var(--text); }
+  .post-title a:hover { color: var(--link); text-decoration: none; }
+  .post-snippet { font-size: .875rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .post-footer {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: .78rem; color: var(--muted); flex-wrap: wrap;
+  }
+  .post-footer-item { display: flex; align-items: center; gap: .3rem; }
+  .post-footer svg { width: 14px; height: 14px; fill: currentColor; opacity: .7; }
+
+  /* Thumbnail */
+  .post-thumbnail {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 1rem; align-items: start;
+  }
+  .post-thumb-img {
+    width: 80px; height: 60px; border-radius: 4px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--bg3), var(--bg2));
+    overflow: hidden; flex-shrink: 0;
+  }
+  .post-thumb-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ─── Single Post ─── */
+  .post-single { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; }
+  .post-single-header { padding: 1.5rem 2rem 1rem; border-bottom: 1px solid var(--border); }
+  .post-single-title { font-size: 1.6rem; font-weight: 700; color: var(--text); margin-bottom: .75rem; line-height: 1.3; }
+  .post-single-meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: .8125rem; color: var(--muted); }
+  .post-single-body { padding: 1.5rem 2rem; }
+
+  /* Markdown-like content styles */
+  .post-single-body h1,.post-single-body h2,.post-single-body h3,
+  .post-single-body h4,.post-single-body h5 {
+    color: var(--text); font-weight: 700;
+    margin: 1.5rem 0 .75rem; line-height: 1.3;
+    padding-bottom: .3rem;
+  }
+  .post-single-body h1 { font-size: 1.5rem; border-bottom: 1px solid var(--border); }
+  .post-single-body h2 { font-size: 1.25rem; border-bottom: 1px solid var(--border); }
+  .post-single-body h3 { font-size: 1.05rem; }
+  .post-single-body p  { margin-bottom: 1rem; color: var(--text); line-height: 1.75; }
+  .post-single-body ul,.post-single-body ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .post-single-body li { margin-bottom: .35rem; color: var(--text); }
+  .post-single-body blockquote {
+    border-left: 3px solid var(--border);
+    padding: .5rem 1rem; margin: 1rem 0;
+    color: var(--muted); background: var(--bg3); border-radius: 0 4px 4px 0;
+  }
+  .post-single-body pre {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 1rem 1.25rem;
+    overflow-x: auto; margin-bottom: 1rem;
+    font-family: var(--mono); font-size: .8125rem; line-height: 1.6;
+    color: var(--text);
+  }
+  .post-single-body code {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 4px; padding: .15rem .4rem;
+    font-family: var(--mono); font-size: .8125rem; color: #e3b341;
+  }
+  .post-single-body pre code {
+    background: none; border: none; padding: 0; color: var(--text);
+  }
+  .post-single-body img {
+    border-radius: 6px; border: 1px solid var(--border); max-width: 100%;
+  }
+  .post-single-body a { color: var(--link); }
+  .post-single-body hr {
+    border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;
+  }
+  .post-single-body table {
+    width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: .875rem;
+  }
+  .post-single-body th {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: .5rem .75rem; color: var(--text); font-weight: 600; text-align: left;
+  }
+  .post-single-body td {
+    border: 1px solid var(--border); padding: .5rem .75rem; color: var(--muted);
+  }
+
+  /* ═══ SIDEBAR ═══ */
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+  .sidebar-widget {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden;
+  }
+  .widget-header {
+    padding: .5rem .75rem; background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    font-size: .78rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .widget-body { padding: .75rem; }
+
+  /* About widget */
+  .about-widget-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #238636, #1a7f37);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #fff; font-size: 1rem;
+    border: 2px solid var(--border); margin-bottom: .75rem;
+  }
+  .about-widget-name { font-weight: 700; font-size: .9375rem; color: var(--text); }
+  .about-widget-login { font-size: .8125rem; color: var(--muted); font-family: var(--mono); margin-bottom: .5rem; }
+  .about-widget-bio { font-size: .8125rem; color: var(--muted); line-height: 1.5; margin-bottom: .75rem; }
+  .about-widget-meta { display: flex; flex-direction: column; gap: .4rem; margin-bottom: .75rem; }
+  .about-meta-row {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .78rem; color: var(--muted);
+  }
+  .about-meta-row svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+  .about-meta-row a { color: var(--link); }
+
+  /* Social links */
+  .social-list { display: flex; flex-direction: column; gap: .3rem; }
+  .social-link {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .4rem .5rem; border-radius: 5px;
+    font-size: .8125rem; color: var(--muted);
+    transition: background .15s, color .15s; text-decoration: none;
+  }
+  .social-link:hover { background: var(--bg3); color: var(--text); text-decoration: none; }
+  .social-link-icon {
+    width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700; flex-shrink: 0;
+  }
+  .social-link span { flex: 1; }
+  .social-link-ext { font-size: .7rem; opacity: .5; }
+
+  /* Topics / Tags */
+  .topics-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .topic-pill {
+    background: rgba(56,139,253,.1); border: 1px solid rgba(56,139,253,.2);
+    color: var(--link); border-radius: 20px;
+    padding: .2rem .6rem; font-size: .75rem; font-weight: 500;
+    transition: background .15s; text-decoration: none;
+  }
+  .topic-pill:hover { background: rgba(56,139,253,.2); text-decoration: none; }
+
+  /* Activity / Contribution graph style */
+  .activity-bar { display: flex; gap: 3px; flex-wrap: wrap; }
+  .act-cell {
+    width: 11px; height: 11px; border-radius: 2px;
+    background: var(--bg3);
+  }
+  .act-cell.l1 { background: #0e4429; }
+  .act-cell.l2 { background: #006d32; }
+  .act-cell.l3 { background: #26a641; }
+  .act-cell.l4 { background: #39d353; }
+
+  /* Stats */
+  .stat-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .4rem 0; border-bottom: 1px solid var(--border2);
+    font-size: .8125rem;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { color: var(--muted); display: flex; align-items: center; gap: .4rem; }
+  .stat-value { font-family: var(--mono); font-weight: 600; color: var(--text); }
+  .stat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ═══ ABOUT PAGE ═══ */
+  .about-page { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; }
+  .about-page-hero {
+    padding: 3rem 2rem; border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--bg2) 0%, #0d2818 100%);
+    display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center;
+  }
+  .about-big-avatar {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, #238636, #1a7f37);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; font-weight: 700; color: #fff;
+    border: 3px solid var(--border);
+    box-shadow: 0 0 30px rgba(35,134,54,.2);
+  }
+  .about-page-name { font-size: 2rem; font-weight: 800; color: var(--text); margin-bottom: .25rem; }
+  .about-page-handle { font-family: var(--mono); font-size: 1rem; color: var(--muted); margin-bottom: 1rem; }
+  .about-page-bio { font-size: 1rem; color: var(--text); max-width: 500px; line-height: 1.7; }
+  .about-content { padding: 2rem; }
+  .about-section { margin-bottom: 2.5rem; }
+  .about-section-title {
+    font-size: .875rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .08em;
+    border-bottom: 1px solid var(--border); padding-bottom: .5rem; margin-bottom: 1.25rem;
+  }
+  .timeline-gh { display: flex; flex-direction: column; gap: 0; }
+  .tl-gh-item {
+    display: flex; gap: 1rem; padding: .75rem 0;
+    border-bottom: 1px solid var(--border2);
+    font-size: .875rem;
+  }
+  .tl-gh-item:last-child { border-bottom: none; }
+  .tl-gh-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); margin-top: .4rem; flex-shrink: 0;
+    box-shadow: 0 0 6px var(--green);
+  }
+  .tl-gh-info { flex: 1; }
+  .tl-gh-title { font-weight: 600; color: var(--text); margin-bottom: .2rem; }
+  .tl-gh-desc { color: var(--muted); line-height: 1.6; }
+  .tl-gh-time {
+    font-family: var(--mono); font-size: .72rem; color: var(--muted);
+    white-space: nowrap; margin-top: .15rem;
+  }
+  .skills-gh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+  .skill-gh-item {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: .75rem;
+    display: flex; flex-direction: column; gap: .4rem;
+  }
+  .skill-gh-name { font-size: .8125rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: .4rem; }
+  .skill-gh-bar { height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+  .skill-gh-fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 1s ease; }
+
+  /* ═══ CONTACT PAGE ═══ */
+  .contact-page { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .contact-page-header { padding: 2rem; border-bottom: 1px solid var(--border); }
+  .contact-page-title { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
+  .contact-page-sub { font-size: .9rem; color: var(--muted); }
+  .contact-page-body { padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem;
+    display: flex; flex-direction: column; gap: .5rem;
+    transition: border-color .15s;
+  }
+  .contact-card:hover { border-color: var(--muted); }
+  .contact-card-icon { font-size: 1.3rem; margin-bottom: .25rem; }
+  .contact-card-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .contact-card-value { font-size: .9375rem; color: var(--text); font-weight: 600; }
+  .contact-card-value a { color: var(--link); }
+  .contact-card-desc { font-size: .78rem; color: var(--muted); line-height: 1.5; }
+  .contact-form { grid-column: 1 / -1; margin-top: .5rem; }
+  .contact-form-title {
+    font-size: .875rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: .06em;
+    border-bottom: 1px solid var(--border); padding-bottom: .5rem; margin-bottom: 1.25rem;
+  }
+  .form-group { margin-bottom: 1rem; }
+  .form-label { display: block; font-size: .8125rem; font-weight: 600; color: var(--text); margin-bottom: .35rem; }
+  .form-input, .form-textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: .5rem .75rem;
+    color: var(--text); font-size: .9rem; font-family: var(--sans);
+    transition: border-color .15s, box-shadow .15s; outline: none;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--link); box-shadow: 0 0 0 3px rgba(88,166,255,.1);
+  }
+  .form-textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ═══ PAGINATION ═══ */
+  .gh-pagination {
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+    padding: 1.5rem 0;
+  }
+  .gh-page-btn {
+    padding: .35rem .75rem; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--btn-bg);
+    color: var(--text); font-size: .8125rem; cursor: pointer;
+    transition: background .15s; font-family: var(--sans);
+  }
+  .gh-page-btn:hover { background: var(--btn-h); }
+  .gh-page-btn.active { background: var(--accent); border-color: transparent; color: #fff; }
+
+  /* ═══ FOOTER ═══ */
+  #gh-footer {
+    border-top: 1px solid var(--border); padding: 2rem 1rem;
+    text-align: center; font-size: .78rem; color: var(--muted);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: .75rem; }
+  .footer-links a { color: var(--muted); }
+  .footer-links a:hover { color: var(--link); }
+  .footer-copy { color: var(--muted); }
+  .footer-copy a { color: var(--link); }
+
+  /* ═══ MOBILE ═══ */
+  @media(max-width: 900px) {
+    #main-layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .profile-inner { grid-template-columns: 1fr; }
+    .about-page-hero { grid-template-columns: 1fr; text-align: center; }
+    .about-big-avatar { margin: 0 auto; }
+    .contact-page-body { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .gh-nav { display: none; }
+    .gh-mobile-toggle { display: flex; }
+    .post-thumbnail { grid-template-columns: 1fr; }
+    .post-thumb-img { display: none; }
+  }
+  @media(max-width: 480px) {
+    .readme-body { padding: 1rem; }
+    .post-item-body { padding: .75rem 1rem 1rem; }
+    .about-page-hero { padding: 2rem 1rem; }
+    .about-content { padding: 1rem; }
+    .contact-page-body { padding: 1rem; }
+  }
+
+  /* ═══ MOBILE NAV OVERLAY ═══ */
+  #mobile-nav {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: var(--bg2); padding: 1.5rem;
+    flex-direction: column; gap: 1rem;
+  }
+  #mobile-nav.open { display: flex; }
+  #mobile-nav .close-btn {
+    align-self: flex-end; background: none; border: none;
+    color: var(--muted); font-size: 1.5rem; cursor: pointer;
+  }
+  #mobile-nav a {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .75rem 1rem; border-radius: 6px;
+    font-size: 1rem; color: var(--text);
+    border: 1px solid var(--border); text-decoration: none;
+  }
+  #mobile-nav a:hover { background: var(--bg3); }
+
+  /* ═══ ANNOUNCEMENT BAR ═══ */
+  .announcement {
+    background: linear-gradient(90deg, rgba(35,134,54,.12) 0%, rgba(56,139,253,.08) 100%);
+    border-bottom: 1px solid rgba(35,134,54,.2);
+    padding: .5rem 1rem; text-align: center;
+    font-size: .78rem; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+  }
+  .announcement a { color: var(--link); }
+  .announcement .ann-badge {
+    background: var(--accent); color: #fff;
+    border-radius: 20px; padding: 0 .5rem; font-size: .7rem; font-weight: 700;
+  }
+
+  /* ═══ EMPTY STATE ═══ */
+  .empty-state {
+    padding: 4rem 2rem; text-align: center;
+    border: 1px dashed var(--border); border-radius: 6px;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 2rem; margin-bottom: 1rem; opacity: .5; }
+  .empty-title { font-weight: 600; color: var(--text); margin-bottom: .5rem; }
+  .empty-desc { font-size: .875rem; }
+
+  /* ═══ DIFF BLOCK (decorative) ═══ */
+  .diff-block {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; margin: 1rem 0; font-family: var(--mono); font-size: .8rem;
+  }
+  .diff-header {
+    background: var(--bg2); border-bottom: 1px solid var(--border);
+    padding: .35rem .75rem; font-size: .72rem; color: var(--muted);
+  }
+  .diff-line { padding: .1rem 1rem; line-height: 1.7; }
+  .diff-add { background: rgba(63,185,80,.1); color: var(--green); }
+  .diff-del { background: rgba(248,81,73,.1); color: var(--red); }
+  .diff-neutral { color: var(--muted); }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══ ANNOUNCEMENT BAR ═══ -->
+<div class='announcement'>
+  <span class='ann-badge'>NEW</span>
+  Music available on all platforms —
+  <a href='#'>Stream Ravish Chaurasia →</a>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header id='gh-header'>
+  <div class='gh-logo'>
+    <div class='gh-logo-icon'>RC</div>
+    <span style='color:var(--muted)'>ravishchaurasia</span>
+    <span class='gh-slash'>/</span>
+    <span class='gh-repo-name'>blog</span>
+  </div>
+
+  <div class='gh-search'>
+    <span style='font-size:.8rem'>🔍</span>
+    <span>Search posts...</span>
+    <kbd>/</kbd>
+  </div>
+
+  <nav>
+    <ul class='gh-nav'>
+      <li><a class='repo-tab active' expr:href='data:blog.homepageUrl'>
+        <svg viewBox='0 0 16 16'><path d='M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z'/></svg>
+        Posts
+      </a></li>
+      <li><a class='repo-tab' href='/p/about.html'>👤 About</a></li>
+      <li><a class='repo-tab' href='/p/contact.html'>✉ Contact</a></li>
+      <li><a class='repo-tab' href='https://ravishchaurasia.in' target='_blank'>🌐 Website</a></li>
+    </ul>
+  </nav>
+
+  <button class='gh-mobile-toggle' onclick='toggleMobileNav()' aria-label='Menu'>
+    <svg width='18' height='18' viewBox='0 0 16 16' fill='currentColor'><path d='M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 010 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 010 1.5H1.75A.75.75 0 011 7.75zM1.75 12a.75.75 0 000 1.5h12.5a.75.75 0 000-1.5H1.75z'/></svg>
+  </button>
+</header>
+
+<!-- MOBILE NAV -->
+<div id='mobile-nav'>
+  <button class='close-btn' onclick='toggleMobileNav()'>✕</button>
+  <a expr:href='data:blog.homepageUrl'>📝 Posts</a>
+  <a href='/p/about.html'>👤 About</a>
+  <a href='/p/contact.html'>✉ Contact</a>
+  <a href='https://ravishchaurasia.in' target='_blank'>🌐 Website</a>
+</div>
+
+<!-- ═══ PROFILE BANNER (homepage only) ═══ -->
+<b:if cond='data:blog.pageType == &quot;index&quot;'>
+<div id='profile-banner'>
+  <div class='profile-inner'>
+    <div class='profile-avatar'>RC</div>
+    <div>
+      <div class='profile-name'>
+        Ravish Chaurasia
+        <span style='background:rgba(35,134,54,.2);border:1px solid rgba(35,134,54,.4);color:var(--green);border-radius:20px;padding:.1rem .6rem;font-size:.72rem;font-weight:600;'>Artist</span>
+        <span style='background:rgba(56,139,253,.15);border:1px solid rgba(56,139,253,.3);color:var(--link);border-radius:20px;padding:.1rem .6rem;font-size:.72rem;font-weight:600;'>Developer</span>
+      </div>
+      <div class='profile-username'>@ravishchaurasia</div>
+      <div class='profile-bio'>Independent Artist &amp; Developer from Sonma, Begusarai, Bihar — blending emotional rap, cinematic storytelling, and modern technology.</div>
+      <div class='profile-meta'>
+        <span class='profile-meta-item'><span class='status-dot'></span> Available for collabs</span>
+        <span class='profile-meta-item'>
+          <svg width='14' height='14' viewBox='0 0 16 16' fill='currentColor' style='opacity:.6'><path d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/></svg>
+          <a href='https://github.com/ravishchaurasia' target='_blank'>github.com/ravishchaurasia</a>
+        </span>
+        <span class='profile-meta-item'>
+          <svg width='14' height='14' viewBox='0 0 16 16' fill='currentColor' style='opacity:.6'><path d='M11.536 3.464a5 5 0 010 7.072L8 14.07l-3.536-3.534a5 5 0 117.072-7.072v.001zm1.06 8.132a6.5 6.5 0 10-9.192 0l3.535 3.536a1.5 1.5 0 002.122 0l3.535-3.536zM8 9a2 2 0 100-4 2 2 0 000 4z'/></svg>
+          Sonma, Begusarai, Bihar, India
+        </span>
+        <span class='profile-meta-item'>
+          <svg width='14' height='14' viewBox='0 0 16 16' fill='currentColor' style='opacity:.6'><path d='M1.5 2A1.5 1.5 0 000 3.5v9A1.5 1.5 0 001.5 14h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 2h-13zm0 1h13a.5.5 0 01.5.5V5H1V3.5a.5.5 0 01.5-.5zM1 6h14v6.5a.5.5 0 01-.5.5h-13a.5.5 0 01-.5-.5V6z'/></svg>
+          ravishxff@gmail.com
+        </span>
+      </div>
+      <div class='profile-btns'>
+        <a class='gh-btn gh-btn-green' href='https://open.spotify.com' target='_blank'>♪ Stream Music</a>
+        <a class='gh-btn' href='https://ravishchaurasia.in' target='_blank'>🌐 Website</a>
+        <a class='gh-btn' href='mailto:ravishxff@gmail.com'>✉ Contact</a>
+      </div>
+    </div>
+  </div>
+</div>
+</b:if>
+
+<!-- ═══ MAIN LAYOUT ═══ -->
+<div id='main-layout'>
+
+  <!-- ═══ MAIN COLUMN ═══ -->
+  <main>
+
+    <!-- REPO TABS -->
+    <div class='repo-tabs'>
+      <a class='repo-tab active' expr:href='data:blog.homepageUrl'>
+        <svg viewBox='0 0 16 16' width='16' height='16' fill='currentColor'><path d='M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z'/></svg>
+        Posts
+        <span class='gh-badge'><data:blog.postCount/></span>
+      </a>
+      <a class='repo-tab' href='#'>
+        <svg viewBox='0 0 16 16' width='16' height='16' fill='currentColor'><path d='M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.873 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z'/></svg>
+        Music
+      </a>
+      <a class='repo-tab' href='#'>
+        <svg viewBox='0 0 16 16' width='16' height='16' fill='currentColor'><path d='M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8z'/></svg>
+        Projects
+      </a>
+    </div>
+
+    <!-- ═══ HOMEPAGE: POST LIST ═══ -->
+    <b:if cond='data:blog.pageType == &quot;index&quot;'>
+
+      <!-- README Intro block -->
+      <div class='readme-header'>
+        <div class='readme-titlebar'>
+          <svg viewBox='0 0 16 16'><path d='M0 2.75A2.75 2.75 0 012.75 0h10.5A2.75 2.75 0 0116 2.75v10.5A2.75 2.75 0 0113.25 16H2.75A2.75 2.75 0 010 13.25V2.75zm1.5.25v10.25c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25V3H1.5zM4 6a.75.75 0 000 1.5h8a.75.75 0 000-1.5H4zm0 3.5a.75.75 0 000 1.5h6a.75.75 0 000-1.5H4z'/></svg>
+          README.md
+        </div>
+        <div class='readme-body'>
+          <div class='diff-block'>
+            <div class='diff-header'>ravishchaurasia / blog — latest activity</div>
+            <div class='diff-line diff-add'>+ Artist · Developer · Author</div>
+            <div class='diff-line diff-add'>+ Sonma, Begusarai, Bihar, India</div>
+            <div class='diff-line diff-neutral'>  Self-taught. Self-produced. Built on consistency.</div>
+            <div class='diff-line diff-del'>- conventional limits</div>
+            <div class='diff-line diff-add'>+ music + technology + storytelling</div>
+          </div>
+          <p style='color:var(--muted);font-size:.875rem;line-height:1.6;'>
+            Welcome to the official blog of <strong style='color:var(--text)'>Ravish Chaurasia</strong> — 
+            exploring music creation, tech builds, and raw thoughts from Bihar.
+          </p>
+        </div>
+      </div>
+
+      <!-- POST LIST -->
+      <div class='post-list'>
+        <b:loop values='data:posts' var='post'>
+        <article class='post-item'>
+          <div class='post-item-header'>
+            <svg viewBox='0 0 16 16' width='14' height='14' fill='currentColor' style='color:var(--green)'><path d='M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.873 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z'/></svg>
+            <span class='post-commit-msg'>
+              <a expr:href='data:post.url'><data:post.title/></a>
+            </span>
+            <span class='post-sha'>
+              <b:if cond='data:post.labels'>
+                <data:post.labels.first.name/>
+              </b:if>
+            </span>
+            <span class='post-time'><data:post.date.iso8601/></span>
+          </div>
+          <div class='post-item-body'>
+            <div class='post-thumbnail'>
+              <div>
+                <div class='post-labels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <span class='post-label label-dev'><data:label.name/></span>
+                  </b:loop>
+                </div>
+                <div class='post-title'><a expr:href='data:post.url'><data:post.title/></a></div>
+                <div class='post-snippet'><data:post.snippet/></div>
+                <div class='post-footer'>
+                  <span class='post-footer-item'>
+                    <svg viewBox='0 0 16 16'><path d='M1.5 2A1.5 1.5 0 000 3.5v9A1.5 1.5 0 001.5 14h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 2h-13zm1.25 3h11.5a.75.75 0 010 1.5H2.75a.75.75 0 010-1.5z'/></svg>
+                    <data:post.author.name/>
+                  </span>
+                  <span class='post-footer-item'>
+                    <svg viewBox='0 0 16 16'><path d='M4.75 0a.75.75 0 01.75.75V2h5V.75a.75.75 0 011.5 0V2h1.25c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0113.25 16H2.75A1.75 1.75 0 011 14.25V3.75C1 2.784 1.784 2 2.75 2H4V.75A.75.75 0 014.75 0z'/></svg>
+                    <data:post.date.label/>
+                  </span>
+                  <span class='post-footer-item'>
+                    <svg viewBox='0 0 16 16'><path d='M1.5 2.75C1.5 1.784 2.284 1 3.25 1h9.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0112.75 13H9.06l-2.573 2.573A1.457 1.457 0 014 14.543V13H3.25a1.75 1.75 0 01-1.75-1.75v-8.5z'/></svg>
+                    <data:post.numComments/> comments
+                  </span>
+                  <a expr:href='data:post.url' style='margin-left:auto;font-size:.78rem;color:var(--link);'>
+                    Read post →
+                  </a>
+                </div>
+              </div>
+              <b:if cond='data:post.featuredImage'>
+              <div class='post-thumb-img'>
+                <img expr:src='data:post.featuredImage' expr:alt='data:post.title'/>
+              </div>
+              </b:if>
+            </div>
+          </div>
+        </article>
+        </b:loop>
+
+        <b:if cond='data:posts.empty'>
+        <div class='empty-state'>
+          <div class='empty-icon'>📝</div>
+          <div class='empty-title'>No posts yet</div>
+          <div class='empty-desc'>Start writing to publish your first post.</div>
+        </div>
+        </b:if>
+      </div>
+
+      <!-- PAGINATION -->
+      <div class='gh-pagination'>
+        <b:if cond='data:olderPageUrl'>
+          <a class='gh-page-btn' expr:href='data:olderPageUrl'>← Older</a>
+        </b:if>
+        <b:if cond='data:newerPageUrl'>
+          <a class='gh-page-btn' expr:href='data:newerPageUrl'>Newer →</a>
+        </b:if>
+      </div>
+
+    <!-- ═══ SINGLE POST ═══ -->
+    <b:elseif cond='data:blog.pageType == &quot;item&quot;'/>
+      <b:loop values='data:posts' var='post'>
+      <article class='post-single'>
+        <div class='post-single-header'>
+          <div class='post-labels' style='margin-bottom:.75rem;'>
+            <b:loop values='data:post.labels' var='label'>
+              <span class='post-label label-dev'><data:label.name/></span>
+            </b:loop>
+          </div>
+          <h1 class='post-single-title'><data:post.title/></h1>
+          <div class='post-single-meta'>
+            <span style='display:flex;align-items:center;gap:.4rem;'>
+              <div style='width:24px;height:24px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:#fff;'>RC</div>
+              <strong style='color:var(--text);'><data:post.author.name/></strong>
+            </span>
+            <span>committed <data:post.date.label/></span>
+            <span style='font-family:var(--mono);font-size:.72rem;color:var(--muted);'><data:post.id/></span>
+          </div>
+        </div>
+        <div class='post-single-body'>
+          <data:post.body/>
+        </div>
+        <!-- Comments -->
+        <div style='padding:1.5rem 2rem;border-top:1px solid var(--border);'>
+          <div style='font-size:.875rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem;'>
+            💬 <data:post.numComments/> Comments
+          </div>
+          <b:include data='post' name='comment-form'/>
+          <b:loop values='data:post.comments' var='comment'>
+          <div style='display:flex;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--border2);'>
+            <div style='width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--muted);flex-shrink:0;'>
+              <data:comment.author.abbr/>
+            </div>
+            <div style='flex:1;'>
+              <div style='display:flex;gap:.5rem;align-items:center;margin-bottom:.35rem;'>
+                <strong style='font-size:.875rem;color:var(--text);'><data:comment.author.name/></strong>
+                <span style='font-size:.72rem;color:var(--muted);font-family:var(--mono);'><data:comment.timestamp/></span>
+              </div>
+              <div style='font-size:.875rem;color:var(--muted);line-height:1.6;'><data:comment.body/></div>
+            </div>
+          </div>
+          </b:loop>
+        </div>
+      </article>
+      </b:loop>
+
+    <!-- ═══ STATIC PAGES (About / Contact) ═══ -->
+    <b:else/>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.url contains &quot;about&quot;'>
+        <!-- ABOUT PAGE -->
+        <div class='about-page'>
+          <div class='about-page-hero'>
+            <div class='about-big-avatar'>RC</div>
+            <div>
+              <div class='about-page-name'>Ravish Chaurasia</div>
+              <div class='about-page-handle'>@ravishchaurasia · Artist · Developer · Author</div>
+              <div class='about-page-bio'>Independent Artist &amp; Developer who blends emotional rap, hip-hop, cinematic storytelling, and modern technology. Self-taught, self-produced, and focused on consistency, autonomy, and long-term creative growth.</div>
+            </div>
+          </div>
+          <div class='about-content'>
+            <div class='about-section'>
+              <div class='about-section-title'>biography</div>
+              <data:post.body/>
+            </div>
+            <div class='about-section'>
+              <div class='about-section-title'>timeline</div>
+              <div class='timeline-gh'>
+                <div class='tl-gh-item'>
+                  <div class='tl-gh-dot'></div>
+                  <div class='tl-gh-info'>
+                    <div class='tl-gh-title'>Early Life — The Seed</div>
+                    <div class='tl-gh-desc'>Started creative writing and music interest at a young age in Sonma village, Begusarai.</div>
+                  </div>
+                  <div class='tl-gh-time'>Chapter 01</div>
+                </div>
+                <div class='tl-gh-item'>
+                  <div class='tl-gh-dot'></div>
+                  <div class='tl-gh-info'>
+                    <div class='tl-gh-title'>Learning Phase — Self-Teaching</div>
+                    <div class='tl-gh-desc'>Began self-learning coding, technology, and AI tools. Pure curiosity, late nights.</div>
+                  </div>
+                  <div class='tl-gh-time'>Chapter 02</div>
+                </div>
+                <div class='tl-gh-item'>
+                  <div class='tl-gh-dot'></div>
+                  <div class='tl-gh-info'>
+                    <div class='tl-gh-title'>Music Journey — Independent Artist</div>
+                    <div class='tl-gh-desc'>Entered independent music creation and distribution. Released Lone Yet Loyal and more.</div>
+                  </div>
+                  <div class='tl-gh-time'>Chapter 03</div>
+                </div>
+                <div class='tl-gh-item'>
+                  <div class='tl-gh-dot'></div>
+                  <div class='tl-gh-info'>
+                    <div class='tl-gh-title'>Developer Path — Builder</div>
+                    <div class='tl-gh-desc'>Built web projects, tools, and published tech content on Dev.to, Hashnode, Medium.</div>
+                  </div>
+                  <div class='tl-gh-time'>Chapter 04</div>
+                </div>
+                <div class='tl-gh-item'>
+                  <div class='tl-gh-dot' style='background:var(--link);box-shadow:0 0 6px var(--link);'></div>
+                  <div class='tl-gh-info'>
+                    <div class='tl-gh-title'>Present — Active &amp; Expanding</div>
+                    <div class='tl-gh-desc'>Active as Artist &amp; Developer. New music, open-source tools, digital archives.</div>
+                  </div>
+                  <div class='tl-gh-time' style='color:var(--green);'>Now</div>
+                </div>
+              </div>
+            </div>
+            <div class='about-section'>
+              <div class='about-section-title'>skills &amp; tools</div>
+              <div class='skills-gh-grid'>
+                <div class='skill-gh-item'><div class='skill-gh-name'>🎵 Songwriting</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:92%'></div></div></div>
+                <div class='skill-gh-item'><div class='skill-gh-name'>💻 HTML/CSS/JS</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:88%'></div></div></div>
+                <div class='skill-gh-item'><div class='skill-gh-name'>🐍 Python</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:78%'></div></div></div>
+                <div class='skill-gh-item'><div class='skill-gh-name'>🎸 Bansuri</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:75%'></div></div></div>
+                <div class='skill-gh-item'><div class='skill-gh-name'>🔐 OSINT</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:70%'></div></div></div>
+                <div class='skill-gh-item'><div class='skill-gh-name'>🤖 AI Tools</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:85%'></div></div></div>
+                <div class='skill-gh-item'><div class='skill-gh-name'>🌐 Three.js</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:72%'></div></div></div>
+                <div class='skill-gh-item'><div class='skill-gh-name'>✍️ Tech Writing</div><div class='skill-gh-bar'><div class='skill-gh-fill' style='width:82%'></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <b:elseif cond='data:post.url contains &quot;contact&quot;'/>
+        <!-- CONTACT PAGE -->
+        <div class='contact-page'>
+          <div class='contact-page-header'>
+            <div class='contact-page-title'>Get in Touch</div>
+            <div class='contact-page-sub'>Open for music collaborations, development projects, and creative opportunities.</div>
+          </div>
+          <div class='contact-page-body'>
+            <div class='contact-card'>
+              <div class='contact-card-icon'>✉️</div>
+              <div class='contact-card-label'>Email</div>
+              <div class='contact-card-value'><a href='mailto:ravishxff@gmail.com'>ravishxff@gmail.com</a></div>
+              <div class='contact-card-desc'>Best for collaboration requests and project inquiries.</div>
+            </div>
+            <div class='contact-card'>
+              <div class='contact-card-icon'>🌐</div>
+              <div class='contact-card-label'>Website</div>
+              <div class='contact-card-value'><a href='https://ravishchaurasia.in' target='_blank'>ravishchaurasia.in</a></div>
+              <div class='contact-card-desc'>Official portfolio and project showcase.</div>
+            </div>
+            <div class='contact-card'>
+              <div class='contact-card-icon'>🐙</div>
+              <div class='contact-card-label'>GitHub</div>
+              <div class='contact-card-value'><a href='https://github.com/ravishchaurasia' target='_blank'>@ravishchaurasia</a></div>
+              <div class='contact-card-desc'>Open source projects and code contributions.</div>
+            </div>
+            <div class='contact-card'>
+              <div class='contact-card-icon'>🎵</div>
+              <div class='contact-card-label'>Music</div>
+              <div class='contact-card-value'><a href='https://open.spotify.com' target='_blank'>Spotify / All Platforms</a></div>
+              <div class='contact-card-desc'>Stream music on Spotify, Apple Music, JioSaavn and more.</div>
+            </div>
+            <div class='contact-form'>
+              <div class='contact-form-title'>send a message</div>
+              <data:post.body/>
+            </div>
+          </div>
+        </div>
+        <b:else/>
+        <!-- GENERIC PAGE -->
+        <div class='post-single'>
+          <div class='post-single-header'>
+            <h1 class='post-single-title'><data:post.title/></h1>
+          </div>
+          <div class='post-single-body'><data:post.body/></div>
+        </div>
+        </b:if>
+      </b:loop>
+    </b:if>
+
+  </main>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class='sidebar'>
+
+    <!-- About Widget -->
+    <div class='sidebar-widget'>
+      <div class='widget-header'>About</div>
+      <div class='widget-body'>
+        <div class='about-widget-avatar'>RC</div>
+        <div class='about-widget-name'>Ravish Chaurasia</div>
+        <div class='about-widget-login'>@ravishchaurasia</div>
+        <div class='about-widget-bio'>Independent Artist &amp; Developer from Sonma, Begusarai, Bihar. Music + Tech + Writing.</div>
+        <div class='about-widget-meta'>
+          <div class='about-meta-row'>
+            <svg viewBox='0 0 16 16'><path d='M11.536 3.464a5 5 0 010 7.072L8 14.07l-3.536-3.534a5 5 0 117.072-7.072v.001zm1.06 8.132a6.5 6.5 0 10-9.192 0l3.535 3.536a1.5 1.5 0 002.122 0l3.535-3.536zM8 9a2 2 0 100-4 2 2 0 000 4z'/></svg>
+            Sonma, Begusarai, Bihar
+          </div>
+          <div class='about-meta-row'>
+            <svg viewBox='0 0 16 16'><path d='M1.5 2A1.5 1.5 0 000 3.5v9A1.5 1.5 0 001.5 14h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 2h-13zm0 1h13a.5.5 0 01.5.5V5H1V3.5a.5.5 0 01.5-.5z'/></svg>
+            <a href='mailto:ravishxff@gmail.com'>ravishxff@gmail.com</a>
+          </div>
+          <div class='about-meta-row'>
+            <svg viewBox='0 0 16 16'><path d='M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z'/></svg>
+            <a href='https://ravishchaurasia.in' target='_blank'>ravishchaurasia.in</a>
+          </div>
+        </div>
+        <a class='gh-btn' href='/p/about.html' style='width:100%;justify-content:center;'>View profile →</a>
+      </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class='sidebar-widget'>
+      <div class='widget-header'>Links</div>
+      <div class='widget-body'>
+        <div class='social-list'>
+          <a class='social-link' href='https://youtube.com' target='_blank'><div class='social-link-icon'>▶</div><span>YouTube</span><span class='social-link-ext'>↗</span></a>
+          <a class='social-link' href='https://instagram.com' target='_blank'><div class='social-link-icon'>◈</div><span>Instagram</span><span class='social-link-ext'>↗</span></a>
+          <a class='social-link' href='https://github.com/ravishchaurasia' target='_blank'><div class='social-link-icon'>⌥</div><span>GitHub</span><span class='social-link-ext'>↗</span></a>
+          <a class='social-link' href='https://twitter.com' target='_blank'><div class='social-link-icon'>✕</div><span>X / Twitter</span><span class='social-link-ext'>↗</span></a>
+          <a class='social-link' href='https://linkedin.com' target='_blank'><div class='social-link-icon' style='font-size:.65rem;font-weight:800;'>in</div><span>LinkedIn</span><span class='social-link-ext'>↗</span></a>
+          <a class='social-link' href='https://open.spotify.com' target='_blank'><div class='social-link-icon'>♪</div><span>Spotify</span><span class='social-link-ext'>↗</span></a>
+          <a class='social-link' href='https://dev.to' target='_blank'><div class='social-link-icon' style='font-size:.6rem;'>{}</div><span>Dev.to</span><span class='social-link-ext'>↗</span></a>
+          <a class='social-link' href='https://hashnode.com' target='_blank'><div class='social-link-icon'>#</div><span>Hashnode</span><span class='social-link-ext'>↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topics -->
+    <div class='sidebar-widget'>
+      <div class='widget-header'>Topics</div>
+      <div class='widget-body'>
+        <div class='topics-list'>
+          <a class='topic-pill' href='/search/label/music'>music</a>
+          <a class='topic-pill' href='/search/label/development'>development</a>
+          <a class='topic-pill' href='/search/label/ai'>ai-tools</a>
+          <a class='topic-pill' href='/search/label/cybersecurity'>cybersecurity</a>
+          <a class='topic-pill' href='/search/label/hip-hop'>hip-hop</a>
+          <a class='topic-pill' href='/search/label/bihar'>bihar</a>
+          <a class='topic-pill' href='/search/label/osint'>osint</a>
+          <a class='topic-pill' href='/search/label/python'>python</a>
+          <a class='topic-pill' href='/search/label/three-js'>three-js</a>
+          <a class='topic-pill' href='/search/label/bansuri'>bansuri</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class='sidebar-widget'>
+      <div class='widget-header'>Stats</div>
+      <div class='widget-body'>
+        <div class='stat-row'>
+          <span class='stat-label'><span class='stat-dot' style='background:#3fb950'></span> Music Releases</span>
+          <span class='stat-value'>5+</span>
+        </div>
+        <div class='stat-row'>
+          <span class='stat-label'><span class='stat-dot' style='background:#58a6ff'></span> Projects Built</span>
+          <span class='stat-value'>10+</span>
+        </div>
+        <div class='stat-row'>
+          <span class='stat-label'><span class='stat-dot' style='background:#bc8cff'></span> Articles</span>
+          <span class='stat-value'>20+</span>
+        </div>
+        <div class='stat-row'>
+          <span class='stat-label'><span class='stat-dot' style='background:#d29922'></span> Status</span>
+          <span class='stat-value' style='color:#3fb950;'>● Active</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity -->
+    <div class='sidebar-widget'>
+      <div class='widget-header'>Activity</div>
+      <div class='widget-body'>
+        <p style='font-size:.72rem;color:var(--muted);margin-bottom:.5rem;font-family:var(--mono);'>contributions</p>
+        <div class='activity-bar' id='activityBar'></div>
+      </div>
+    </div>
+
+  </aside>
+
+</div><!-- end main-layout -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer id='gh-footer'>
+  <div class='footer-links'>
+    <a expr:href='data:blog.homepageUrl'>Blog</a>
+    <a href='/p/about.html'>About</a>
+    <a href='/p/contact.html'>Contact</a>
+    <a href='https://ravishchaurasia.in' target='_blank'>Portfolio</a>
+    <a href='https://github.com/ravishchaurasia' target='_blank'>GitHub</a>
+    <a href='https://open.spotify.com' target='_blank'>Music</a>
+  </div>
+  <div class='footer-copy'>
+    © 2025 <a href='https://ravishchaurasia.in'>Ravish Chaurasia</a> · 
+    Built with ❤️ in Bihar · 
+    CC BY-SA 4.0 where noted
+  </div>
+</footer>
+
+<script>
+// Activity bar generate
+(function(){
+  const bar = document.getElementById('activityBar');
+  if(!bar) return;
+  const levels = [0,0,0,1,0,1,2,1,0,2,3,2,1,2,3,4,2,3,4,3,2,3,4,3,2,1,2,3,2,1,0,1,2,3,2,3,4,3,2,4,3,2,1,2,3,2,1,0,1,2,1,0,1,2,3,2,1,2,3,4];
+  levels.forEach(l => {
+    const c = document.createElement('div');
+    c.className = 'act-cell' + (l > 0 ? ' l'+l : '');
+    c.title = l + ' contributions';
+    bar.appendChild(c);
+  });
+})();
+
+// Mobile nav toggle
+function toggleMobileNav(){
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+
+// Close mobile nav on link click
+document.querySelectorAll('#mobile-nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('mobile-nav').classList.remove('open');
+  });
+});
+
+// Sticky header shadow on scroll
+window.addEventListener('scroll', () => {
+  const h = document.getElementById('gh-header');
+  if(window.scrollY > 10){
+    h.style.boxShadow = '0 1px 0 0 rgba(48,54,61,.8)';
+  } else {
+    h.style.boxShadow = 'none';
+  }
+});
+</script>
+
+</body>
+</html>
